@@ -1,0 +1,6 @@
+/dist/
+*.pem
+*.crx
+.env
+.env.*
+Thumbs.db

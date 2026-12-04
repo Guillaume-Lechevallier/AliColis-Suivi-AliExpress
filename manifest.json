@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "AliColis Suivi AliExpress",
+  "version": "0.5.8",
+  "minimum_chrome_version": "120",
+  "description": "Suivez vos commandes AliExpress et recevez des notifications sur votre PC.",
+  "icons": { "128": "icons/alicolis-128.png" },
+  "permissions": ["storage", "notifications", "alarms", "offscreen"],
+  "host_permissions": ["https://*.aliexpress.com/*", "https://*.aliexpress.us/*", "https://*.aliexpress.fr/*", "https://*.alicdn.com/*", "https://*.aliexpress-media.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Ouvrir AliColis",
+    "default_icon": "icons/alicolis-128.png",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [{
+    "matches": ["https://*.aliexpress.com/p/order/*", "https://*.aliexpress.us/p/order/*", "https://*.aliexpress.fr/p/order/*", "https://www.aliexpress.com/p/ug-login-page/*", "https://login.aliexpress.com/*"],
+    "all_frames": true,
+    "js": ["locale.js", "content.js"],
+    "run_at": "document_idle"
+  }]
+}

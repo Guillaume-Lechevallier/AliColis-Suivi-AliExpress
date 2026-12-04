@@ -1,0 +1,23 @@
+AliColis Suivi AliExpress
+
+Consulte tes commandes AliExpress depuis Chrome. AliColis regroupe les colis par date de livraison estimée et affiche les dernières étapes de suivi lorsqu’AliExpress les fournit. Clique sur une ligne pour ouvrir le détail de la commande.
+
+La synchronisation fonctionne en arrière-plan avec ta session AliExpress dans Chrome. Les notifications sur le bureau et le compteur de nouveautés t’aident à repérer les changements. Tu peux modifier la fréquence, désactiver les notifications ou lancer un test depuis l’extension.
+
+Les informations de commande et les préférences sont stockées localement. AliColis est une extension indépendante, sans affiliation avec AliExpress.
+
+Langue principale : français.
+Usage unique : afficher les commandes AliExpress de l’utilisateur et signaler leurs mises à jour.
+URL de confidentialité : https://github.com/Guillaume-Lechevallier/AliColis-Suivi-AliExpress#politique-de-confidentialit%C3%A9
+
+Justification des permissions
+
+storage : Conserver localement les commandes, les réglages et le compteur.
+notifications : Afficher les changements et les alertes de test demandées.
+alarms : Planifier les synchronisations et la fin de l’aperçu du badge de test.
+offscreen : Lire les listes et les fiches AliExpress dans un document Chrome invisible, sans créer d’onglet de suivi.
+Accès aux sites AliExpress et aux domaines d’images : Utiliser la session AliExpress, lire les commandes, charger les miniatures et gérer le retour de connexion.
+
+À déclarer selon les catégories proposées : contenu du site et informations de commande traités localement. Les requêtes nécessaires au suivi vont à AliExpress et à ses services d’images. L’extension ne transmet pas de commandes à un serveur de l’éditeur.
+
+Réglage conseillé pour le premier envoi : visibilité non répertoriée pour tester l’installation depuis le Web Store avant de passer en public.

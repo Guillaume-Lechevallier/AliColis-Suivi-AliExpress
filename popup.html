@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AliColis</title><link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="settings.css"><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="notion.css"><link rel="stylesheet" href="notion-fix.css"></head>
+<body>
+  <main id="loginScreen" class="login-screen" hidden>
+    <a id="openLogin" class="login-action" href="https://login.aliexpress.com/?return_url=https%3A%2F%2Fwww.aliexpress.com%2Fp%2Forder%2Findex.html" target="_blank" rel="noopener noreferrer">
+      Se connecter à AliExpress
+    </a>
+  </main>
+  <div id="dashboard" hidden>
+  <header class="topbar"><div class="workspace"><div class="logo">A</div><div><h1>AliColis</h1><p>Mes commandes <span>›</span> AliExpress</p></div></div><div class="top-actions"><button id="refresh" class="top-button" title="Actualiser">↻</button><button id="settings" class="top-button" title="Paramètres">⚙</button></div></header>
+  <main>
+    <aside id="activityCard" class="activity-card" data-state="clear" hidden>
+      <span id="activityIcon" class="status-symbol" aria-hidden="true">✓</span>
+      <div class="activity-copy"><strong id="activityTitle" role="status"></strong><p id="activityHint" hidden></p></div>
+      <span id="activityCount" class="activity-count" hidden></span>
+      <button id="markUpdatesRead" class="activity-button" type="button" hidden>Marquer comme lu</button>
+    </aside>
+    <p id="syncIssue" role="status" style="margin:0 28px;color:#a33;font-size:12px"></p>
+    <p id="etaProgress" role="status" style="margin:10px 28px;color:#56504b;font-size:11px"></p>
+    <section class="page-heading"><div><div class="eyebrow">ESPACE PERSONNEL</div><h2>Commandes AliExpress</h2><p id="sync">Synchronisation en attente</p></div><button id="openAli" class="open-link">Ouvrir AliExpress ↗</button></section>
+    <nav class="view-tabs"><button class="view-tab active" data-view="all">En cours <span id="allCount">0</span></button><button class="view-tab" data-view="transit">En transit <span id="inTransit">0</span></button><button class="view-tab" data-view="preparing">À surveiller <span id="toAct">0</span></button><button class="view-tab" data-view="delivered">Livrées <span id="delivered">0</span></button></nav>
+    <section class="database"><div class="database-toolbar"><div class="database-title"><span class="table-icon">▦</span><strong>Suivi des commandes</strong><span class="count-label" id="rowCount">0 lignes</span></div><div class="database-actions"><input id="search" type="search" placeholder="Rechercher…"><select id="filter"><option value="all">Tous les statuts</option><option value="transit">En transit</option><option value="shipped">Expédiées</option><option value="preparing">En préparation</option></select><select id="etaFilter" title="Filtrer par date estimée"><option value="all">Toutes les dates</option><option value="overdue">En retard</option><option value="7">Sous 7 jours</option><option value="30">Sous 30 jours</option></select></div></div><div class="table-wrap"><div class="table-head"><span>PRODUIT</span><span>STATUT</span><span>ESTIMÉE</span></div><div id="orders" class="orders"></div></div></section>
+    <div id="ordersLoading" class="orders-loading" role="status" hidden>
+      <span class="screen-reader-only">Chargement des commandes…</span>
+      <div aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div id="empty" class="empty" hidden><div class="empty-icon">⌁</div><h3>Aucune commande trouvée dans cette vue</h3></div>
+    <section id="settingsPanel" class="settings-panel" hidden><div class="settings-head"><h3>Paramètres</h3><button id="closeSettings" class="close">×</button></div><label class="setting-row"><span><b>Synchronisation automatique</b><small>Vérifier AliExpress en arrière-plan</small></span><input id="autoSync" type="checkbox"></label><label class="setting-row"><span><b>Fréquence</b><small>Une fréquence trop courte peut entraîner une limitation AliExpress</small></span><select id="syncInterval" class="setting-select"><option value="0.5">Toutes les 30 secondes</option><option value="5">Toutes les 5 minutes</option><option value="15">Toutes les 15 minutes</option><option value="30">Toutes les 30 minutes</option></select></label><label class="setting-row"><span><b>Notifications PC</b><small>Prévenir lorsqu’une commande évolue</small></span><input id="notifications" type="checkbox"></label><label class="setting-row"><span><b>Mode démo</b><small>Conserver les exemples si AliExpress n’est pas ouvert</small></span><input id="demoMode" type="checkbox"></label><button id="saveSettings" class="primary save">Enregistrer</button></section>
+  </main>
+  <footer class="footer"><span class="dot"></span><span id="mode">Mode démo</span><div class="notification-test"><select id="testNotificationCount" aria-label="Nombre de notifications de test"><option value="1">1</option><option value="15">15</option><option value="20">20</option></select><button id="testNotification" class="notif" type="button">Tester</button></div><button id="toggleNotif" class="notif">Notifications activées</button><span id="notificationResult" role="status"></span></footer>
+  </div>
+  <script src="popup.js"></script>
+</body></html>
