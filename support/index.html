@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistance AliColis</title>
+  <meta name="description" content="Obtiens de l’aide pour l’extension Chrome AliColis en contactant son développeur.">
+  <link rel="icon" type="image/png" href="/icone.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/icone.png" width="40" height="40" alt=""><span>AliColis</span></a>
+    <a href="/confidentialite">Confidentialité</a>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">ASSISTANCE ALICOLIS</p>
+      <h1>Un souci avec ton suivi&nbsp;?</h1>
+      <p class="lead">Une date ne s’affiche pas, une commande manque ou les notifications se font discrètes ? Décris le problème pour que je puisse t’aider.</p>
+      <details>
+        <summary>Mes commandes ne se synchronisent plus</summary>
+        <p>Vérifie que tu es connecté à AliExpress dans Chrome. Ouvre AliColis et clique sur Actualiser, puis laisse l’extension relire les commandes.</p>
+      </details>
+      <details>
+        <summary>Je ne vois pas les notifications</summary>
+        <p>Dans les réglages d’AliColis, vérifie que les notifications sont activées. Utilise ensuite le bouton Tester, en bas de la fenêtre.</p>
+      </details>
+      <p class="independent">AliColis est une extension indépendante. Pour un litige, un remboursement ou une commande, contacte directement AliExpress.</p>
+    </section>
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Écris-moi</h2>
+      <p>Ton adresse me permettra de te répondre.</p>
+      <!--STATUS-->
+      <form method="post" action="/contact">
+        <label for="email">Ton adresse e-mail</label>
+        <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required value="<!--EMAIL-->">
+        <label for="subject">Sujet</label>
+        <input id="subject" name="subject" maxlength="120" required value="<!--SUBJECT-->">
+        <label for="message">Ton message</label>
+        <textarea id="message" name="message" rows="7" maxlength="3000" required><!--MESSAGE--></textarea>
+        <div class="trap" aria-hidden="true"><label for="website">Site web</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Envoyer le message</button>
+        <p class="fineprint">N’envoie pas de mot de passe, de données de paiement ni de référence de commande. <a href="/confidentialite">Utilisation de tes données</a>.</p>
+      </form>
+    </section>
+  </main>
+  <footer class="footer"><a href="https://github.com/Guillaume-Lechevallier/AliColis-Suivi-AliExpress">Voir le projet sur GitHub</a></footer>
+</body>
+</html>

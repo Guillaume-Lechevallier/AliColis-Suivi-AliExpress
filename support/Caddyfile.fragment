@@ -1,0 +1,5 @@
+alicolis.lechevallier-guillaume.com {
+    reverse_proxy 127.0.0.1:8876 {
+        header_up X-AliColis-Client {remote_host}
+    }
+}
