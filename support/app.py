@@ -69,7 +69,8 @@ class Support(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "no-referrer")
+        # A same-origin navigation POST must retain Origin for the form check.
+        self.send_header("Referrer-Policy", "same-origin")
         self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
         if location:
             self.send_header("Location", location)
@@ -113,7 +114,7 @@ class Support(BaseHTTPRequestHandler):
             self.respond(404)
             return
         if self.headers.get("Origin") != ORIGIN:
-            self.respond(403)
+            self.form("Ouvre la page d’assistance dans Chrome, puis réessaie l’envoi.", status=403)
             return
         if self.headers.get_content_type() != "application/x-www-form-urlencoded":
             self.respond(415)
