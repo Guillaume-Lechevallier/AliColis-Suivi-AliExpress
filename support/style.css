@@ -16,6 +16,7 @@ summary{cursor:pointer;font-weight:650}
 details p,.independent,.fineprint{color:var(--subtle);font-size:.9rem}
 details p{margin:8px 0 0}
 .independent{border-top:1px solid var(--line);padding-top:14px}
+.help-title{font-size:1.15rem;margin:26px 0 10px}
 .contact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,36px);box-shadow:0 16px 42px #3820180a}
 .contact>p{margin-top:0;color:var(--subtle)}
 form{display:flex;flex-direction:column;gap:8px}
