@@ -98,6 +98,8 @@ class Support(BaseHTTPRequestHandler):
             return
         assets = {
             "/confidentialite": (ROOT / "confidentialite.html", "text/html; charset=utf-8"),
+            "/robots.txt": (ROOT / "robots.txt", "text/plain; charset=utf-8"),
+            "/sitemap.xml": (ROOT / "sitemap.xml", "application/xml; charset=utf-8"),
             "/google6459fb6e21097926.html": (ROOT / "google6459fb6e21097926.html", "text/html; charset=utf-8"),
             "/style.css": (ROOT / "style.css", "text/css; charset=utf-8"),
             "/icone.png": (ROOT.parent / "icons/alicolis-128.png", "image/png"),
