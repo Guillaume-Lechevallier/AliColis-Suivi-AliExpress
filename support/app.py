@@ -51,7 +51,7 @@ def submit_mail(values=None):
             message["To"] = recipient
             message["Reply-To"] = values["email"]
             message["Subject"] = f"[AliColis] {values['subject']}"
-            message.set_content(values["message"])
+            message.set_content(f"Adresse de réponse : {values['email']}\n\n{values['message']}")
             smtp.send_message(message)
 
 
